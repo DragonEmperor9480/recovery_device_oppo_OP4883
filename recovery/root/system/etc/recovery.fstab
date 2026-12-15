@@ -1,0 +1,28 @@
+# Android fstab file for OPPO F11 (OP4883 / CPH1911)
+#
+# mount_point   fstype  device                                      flags
+
+/system_root    ext4    /dev/block/by-name/system                   flags=display="System";backup=1
+/vendor         ext4    /dev/block/by-name/vendor                   flags=display="Vendor";backup=1
+/odm            ext4    /dev/block/by-name/odm                      flags=display="ODM";backup=1
+/data           f2fs    /dev/block/by-name/userdata                 flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2
+/metadata       ext4    /dev/block/by-name/metadata                 flags=display="Metadata";backup=1;wipeingui
+/cache          ext4    /dev/block/by-name/cache                    flags=display="Cache";backup=1;wipeingui
+/persist        ext4    /dev/block/by-name/persist                  flags=display="Persist"
+
+# Images
+/boot           emmc    /dev/block/by-name/boot                     flags=display="Boot";backup=1;flashimg=1
+/recovery       emmc    /dev/block/by-name/recovery                 flags=display="Recovery";backup=1;flashimg=1
+/dtbo           emmc    /dev/block/by-name/dtbo                     flags=display="Dtbo";backup=1;flashimg=1
+/lk             emmc    /dev/block/by-name/lk                       flags=display="LK";backup=1;flashimg=1
+
+# NVRAM / calibration
+/nvram          emmc    /dev/block/by-name/nvram                    flags=display="NVRAM";backup=1
+/nvdata         ext4    /dev/block/by-name/nvdata                   flags=display="NVData";backup=1
+/nvcfg          ext4    /dev/block/by-name/nvcfg                    flags=display="NVCfg";backup=1
+/protect1       ext4    /dev/block/by-name/protect1                 flags=display="Protect1";backup=1
+/protect2       ext4    /dev/block/by-name/protect2                 flags=display="Protect2";backup=1
+
+# External storage
+/external_sd    auto    /dev/block/mmcblk1p1 /dev/block/mmcblk1     flags=display="MicroSD";storage;wipeingui;removable
+/usb_otg        auto    /dev/block/sda1 /dev/block/sda              flags=display="USB-OTG";storage;wipeingui;removable

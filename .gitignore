@@ -1,0 +1,7 @@
+# Large reference image, not needed for the build (kept locally in backup/)
+prebuilt/stock_recovery.img
+
+# Build artifacts
+*.img.out
+out/
+*.log
