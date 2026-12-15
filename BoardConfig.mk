@@ -40,6 +40,8 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --dtb_offset 0x13f88000
+BOARD_MKBOOTIMG_ARGS += --second_offset 0xbff88000
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 
 # Prebuilt kernel + dtb (header v2 carries a separate dtb)
