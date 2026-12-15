@@ -57,10 +57,12 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864      # recovery  64 MiB
 BOARD_DTBOIMG_PARTITION_SIZE       := 16777216      # dtbo      16 MiB
 BOARD_FLASH_BLOCK_SIZE := 131072
 
-# System-as-root (Android 11)
+# System-as-root (Android 11): stock recovery is a self-contained SAR ramdisk,
+# so TWRP must build the same (real /system/bin/init inside the ramdisk).
 BOARD_SUPPRESS_SECURE_ERASE := true
-BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 BOARD_USES_RECOVERY_AS_BOOT := false
+BOARD_ROOT_EXTRA_FOLDERS := my_bigball my_carrier my_company my_engineering my_heytap my_manifest my_preload my_product my_region my_stock my_version
 
 # Filesystems (data can be ext4 or f2fs on this device)
 TARGET_USERIMAGES_USE_EXT4 := true
